@@ -1,18 +1,17 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# Jupyter : copies de sauvegarde automatiques
+.ipynb_checkpoints/
 
-# Other files and folders
-.settings/
+# Python : fichiers compilés et environnements virtuels
+__pycache__/
+*.pyc
+.venv/
+venv/
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# Fichiers temporaires d'Office et de Power BI (fichier ouvert)
+~$*
+*.tmp
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# Fichiers système Windows et macOS
+Thumbs.db
+desktop.ini
+.DS_Store
