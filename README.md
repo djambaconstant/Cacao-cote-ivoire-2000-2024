@@ -12,7 +12,7 @@ Analyse exploratoire des facteurs associés à la production, au rendement et au
 | | |
 |---|---|
 | **Tableau de bord interactif (web)** | https://&lt;compte&gt;.github.io/&lt;depot&gt;/ |
-| **Rapport complet (PDF)** | [`rapport/`](rapport/) |
+| **Rapport complet (PDF)** | [`rapport/`](rapport.docx/) |
 | **Tableau de bord Power BI** | [`tableau_de_bord/`](tableau_de_bord/) |
 | **Code de l'analyse** | [`Nettoyage_Donnees.ipynb`](Nettoyage_Donnees.ipynb), [`Analyse_Exploratoire.ipynb`](Analyse_Exploratoire.ipynb) |
 
