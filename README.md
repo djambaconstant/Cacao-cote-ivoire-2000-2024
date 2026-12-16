@@ -97,7 +97,7 @@ Statistiques descriptives par sous-période, décomposition logarithmique produc
 
 ## Citer ce travail
 
-> Djamba, C. F. (2026). *Climat, prix et surfaces : ce qui a fait varier la production et les exportations de cacao en Côte d'Ivoire (2000-2024)*. Djamba Group. https://github.com/&lt;compte&gt;/&lt;depot&gt;
+> Djamba, C. F. (2026). *Climat, prix et surfaces : ce qui a fait varier la production et les exportations de cacao en Côte d'Ivoire (2000-2024)*. https://github.com/&lt;compte&gt;/&lt;depot&gt;
 
 ## Licence
 
