@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cacao ivoirien 2000-2024 : climat, prix et production</title>
+<meta name="description" content="Tableau de bord interactif : production, exportations, prix, surface, rendement et climat du cacao en Côte d'Ivoire, 2000-2024. Djamba Group.">
+<style>
+:root{color-scheme:light;--bg:#f6f5f2;--card:#fff;--fg:#1d1b19;--mut:#5f5a55;--line:#e4e0da;--grid:#eeebe6;
+--c1:#B0612F;--c2:#2A8A5A;--c3:#B8901A;--hot:#1E6FD9;--cold:#C4C2B6;--warnbg:#fff4e2;--warn:#7a4a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 18px 40px}
+header h1{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;margin:0 0 6px}
+header p{margin:0;color:var(--mut);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin:20px 0 16px;border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav button{border:0;background:none;font:inherit;font-weight:600;color:var(--mut);padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--c1)}
+.per{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:8px}
+.per span{color:var(--mut);font-size:.9rem;margin-right:2px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:5px 13px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:#fff}
+button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+section[hidden]{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi small{color:var(--mut)}
+.kpi b{display:block;font-size:1.7rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:12px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px 8px;margin-bottom:12px;position:relative}
+.fig h2{font-size:1rem;margin:0 0 2px;font-weight:600}
+.fig .u{color:var(--mut);font-size:.85rem;margin:0 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:var(--mut);margin:0 0 4px}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.legend i.d{border-top-style:dashed}
+.legend i.sq{width:12px;height:12px;border:0;border-radius:3px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:12px "Segoe UI",system-ui,sans-serif;fill:var(--mut)}
+svg text.lab{fill:var(--fg);font-weight:600}
+.note{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.info{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c1);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.tip{position:absolute;pointer-events:none;background:#1d1b19;color:#fff;font-size:.82rem;line-height:1.45;padding:7px 10px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:5}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+details{margin:4px 0 12px}
+summary{cursor:pointer;color:var(--mut);font-size:.92rem}
+footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font-size:.88rem}
+footer a{color:var(--hot)}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Cacao ivoirien 2000-2024 : climat, prix et production</h1>
+<p>Analyse exploratoire de 25 années de données FAOSTAT, NASA POWER et NOAA. Les résultats indiquent des associations, pas des causes.</p>
+</header>
+
+<div class="bar">
+<nav role="tablist" aria-label="Pages du tableau de bord">
+<button role="tab" data-p="vue">Vue d'ensemble</button><button role="tab" data-p="surf">Surface et rendement</button><button role="tab" data-p="climat">Climat</button><button role="tab" data-p="hyp">Hypothèses</button>
+</nav>
+<div class="per" id="per" role="group" aria-label="Période"><span>Période</span></div>
+</div>
+
+<section id="p-vue" role="tabpanel">
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+<div class="fig"><h2>Production et exportations de fèves</h2><p class="u">Millions de tonnes</p>
+<div class="legend"><span><i style="border-color:var(--c2)"></i>Production</span><span><i class="d" style="border-color:var(--c1)"></i>Exportations de fèves</span></div>
+<div id="c-prod"></div></div>
+<div class="fig"><h2>Prix unitaire à l'export : multiplié par 5 entre 2000 et 2024</h2><p class="u">USD par tonne</p><div id="c-prix"></div></div>
+</div>
+<div class="info">La valeur exportée dépend surtout du prix : entre 2000 et 2024, le volume exporté baisse d'environ 5 % alors que le prix unitaire est multiplié par 5. Les indicateurs ci-dessus sont des moyennes annuelles sur la période choisie. Sources : FAOSTAT, NASA POWER, NOAA.</div>
+<details><summary>Voir les données en tableau</summary><div class="tw" id="t-data"></div></details>
+</section>
+
+<section id="p-surf" role="tabpanel" hidden>
+<div class="note"><strong>À lire avant d'interpréter :</strong> à partir de 2010, la surface récoltée est imputée par la FAO (estimée par un modèle). Le rendement, calculé à partir d'elle, est donc fragile ; la production est la mesure la plus fiable.</div>
+<div class="fig"><h2>Surface +91 %, rendement apparent −29 % : la production gagne 35 % depuis 2000</h2><p class="u">Indice, 2000 = 100</p>
+<div class="legend"><span><i style="border-color:var(--c1)"></i>Production</span><span><i style="border-color:var(--c2)"></i>Surface</span><span><i class="d" style="border-color:var(--c3)"></i>Rendement</span></div>
+<div id="c-idx"></div></div>
+<div class="info">Entre 2000 et 2009, période où la surface est observée ou estimée, le rendement apparent baisse déjà d'environ 20 % : la baisse n'est pas qu'un artefact, mais son ampleur après 2010 doit être confirmée sur le terrain. Source : FAOSTAT.</div>
+</section>
+
+<section id="p-climat" role="tabpanel" hidden>
+<div class="fig"><h2>Pluie de décembre à février : en bleu, les saisons très sèches (sous le seuil de 74,7 mm)</h2><p class="u">Millimètres</p>
+<div class="legend"><span><i class="sq" style="background:var(--hot)"></i>Saison très sèche</span><span><i class="sq" style="background:var(--cold)"></i>Autres années</span></div>
+<div id="c-seche"></div></div>
+<div class="fig"><h2>Croissance annuelle de la production : −9 % en moyenne les années très sèches (en bleu), contre +5,5 % les autres années</h2><p class="u">% par rapport à l'année précédente</p><div id="c-croiss"></div></div>
+<div class="info"><strong>Résultat principal :</strong> les 6 années où la pluie de décembre à février est sous 74,7 mm (2001, 2007, 2016, 2020, 2023, 2024) ont une production en baisse de 9,3 % en moyenne, contre +5,5 % les autres années. Le résultat tient pour des seuils de 70 à 90 mm, mais reste exploratoire (seuil choisi après observation des données). L'année 2000, aussi sous le seuil, n'a pas de taux de croissance calculable. Ces chiffres portent sur 2001-2024, quel que soit le filtre. Sources : NASA POWER (moyenne de 5 points de la zone cacaoyère), FAOSTAT.</div>
+</section>
+
+<section id="p-hyp" role="tabpanel" hidden>
+<div class="tw"><table id="t-hyp"><thead><tr><th>Code</th><th>Hypothèse</th><th>Verdict</th><th>Confiance</th></tr></thead><tbody></tbody></table></div>
+<div class="info" style="margin-top:12px"><strong>Limites principales :</strong> surface imputée par la FAO à partir de 2010 ; seulement 25 observations annuelles ; climat issu d'une réanalyse (pas de stations météo) ; année civile au lieu de la campagne octobre-septembre ; pas de données de broyage ni de prix bord champ. Étude exploratoire : les résultats indiquent des associations, pas des causes.</div>
+</section>
+
+<footer>Djamba Constant Foksouna, Djamba Group, décembre 2026. Données : FAOSTAT, NASA POWER, NOAA (RONI).
+<!-- Ajoute ici le lien vers le rapport ou le dépôt, par exemple : · <a href="https://github.com/compte/depot">Rapport complet et code</a> -->
+</footer>
+</div>
+
+<script>
+const D={"annee": [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], "periode": ["2000-2011", "2000-2011", "2000-2011", "2000-2011", "2000-2011", "2000-2011", "2000-2011", "2000-2011", "2000-2011", "2000-2011", "2000-2011", "2000-2011", "2012-2019", "2012-2019", "2012-2019", "2012-2019", "2012-2019", "2012-2019", "2012-2019", "2012-2019", "2020-2024", "2020-2024", "2020-2024", "2020-2024", "2020-2024"], "prod": [1.4011, 1.2124, 1.2647, 1.3515, 1.4072, 1.2863, 1.4089, 1.2299, 1.3824, 1.2232, 1.3013, 1.5113, 1.4859, 1.449, 1.6378, 1.796, 1.634, 2.034, 2.1132, 2.235, 2.2, 2.2285, 2.359, 1.8224, 1.8904], "exp": [1.1135, 1.026, 1.0043, 0.9479, 1.0606, 0.991, 0.9251, 0.8039, 0.7829, 0.9177, 0.7909, 1.0733, 1.0116, 0.8139, 1.117, 1.286, 1.0556, 1.5101, 1.5256, 1.6217, 1.4861, 1.6097, 1.4734, 1.3393, 1.0598], "prix": [759, 981, 1759, 1828, 1519, 1491, 1535, 1787, 2258, 2829, 3135, 2822, 2297, 2504, 2726, 2763, 2899, 2321, 2132, 2205, 2442, 2663, 2180, 2485, 3768], "surf": [2000000, 1777550, 1880000, 2000000, 2050000, 2193548, 2281290, 2372542, 2300000, 2176162, 2278786, 2685121, 2746080, 2731411, 3084498, 3458163, 3168749, 3982695, 4072832, 4308544, 4265886, 4375967, 4686392, 3648872, 3814984], "rend": [700.6, 682.1, 672.7, 675.8, 686.4, 586.4, 617.6, 518.4, 601.1, 562.1, 571.1, 562.8, 541.1, 530.5, 531.0, 519.4, 515.7, 510.7, 518.9, 518.7, 515.7, 509.2, 503.4, 499.5, 495.5], "part": [0.7947, 0.8462, 0.7941, 0.7013, 0.7537, 0.7704, 0.6567, 0.6536, 0.5663, 0.7503, 0.6078, 0.7102, 0.6808, 0.5617, 0.682, 0.716, 0.646, 0.7424, 0.7219, 0.7256, 0.6755, 0.7223, 0.6246, 0.7349, 0.5606], "seche": [74.2, 59.0, 85.6, 99.9, 104.9, 119.8, 137.1, 63.8, 85.9, 164.1, 173.3, 181.6, 117.6, 119.5, 192.3, 187.5, 63.3, 154.6, 139.0, 122.6, 70.3, 214.0, 108.3, 74.7, 69.2], "croiss": [null, -13.5, 4.3, 6.9, 4.1, -8.6, 9.5, -12.7, 12.4, -11.5, 6.4, 16.1, -1.7, -2.5, 13.0, 9.7, -9.0, 24.5, 3.9, 5.8, -1.6, 1.3, 5.9, -22.7, 3.7], "sec": [true, true, false, false, false, false, false, true, false, false, false, false, false, false, false, false, true, false, false, false, true, false, false, true, true], "hyp": [["H1", "Pluie → production", "Soutenue, sous la forme d'un effet de seuil de la saison sèche (croissance inférieure d'environ 13 points)", "Moyenne, exploratoire"], ["H2", "Chaleur, El Niño → production", "Non soutenue avec l'indicateur utilisé", "Faible à moyenne"], ["H3", "Surface plutôt que rendement", "Soutenue, mais circulaire après 2010", "Faible"], ["H4", "Réponse au prix (retard d'un an)", "Faiblement soutenue : signal à un an à la limite du seuil de 5 %, non confirmé en régression", "Faible"], ["H5", "Broyage et exportations", "Non testable (données manquantes)", "—"], ["H6", "Valeur exportée dépend du prix", "Soutenue (62 % prix ; volume −5 % contre prix ×5)", "Moyenne"], ["H7", "Rupture 2010-2012", "Soutenue, mais la rupture de production la plus forte est en 2017", "Moyenne"]]};
+const Y=D.annee, N=Y.length;
+const PER=[["Toutes",null],["2000-2011","2000-2011"],["2012-2019","2012-2019"],["2020-2024","2020-2024"]];
+let per=null;
+const fr=(v,d=0)=>v.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sel=()=>Y.map((_,i)=>i).filter(i=>!per||D.periode[i]===per);
+const idx=k=>D[k].map(v=>v/D[k][0]*100);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function niceTicks(lo,hi,n=5){const r=hi-lo||1,st0=r/n,p=Math.pow(10,Math.floor(Math.log10(st0))),m=st0/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p;
+const a=Math.floor(lo/st)*st,b=Math.ceil(hi/st)*st,t=[];for(let v=a;v<=b+st/2;v+=st)t.push(+v.toFixed(10));return t}
+
+function frame(el,I,lo,hi,yfmt,opt={}){
+  const W=el.clientWidth||600,H=opt.h||260,l=48,r=opt.r||14,t=10,b=28;
+  const ticks=niceTicks(lo,hi);const y0=ticks[0],y1=ticks.at(-1);
+  const band=(W-l-r)/I.length;
+  const X=k=>l+band*(k+.5),P=v=>H-b-(v-y0)/(y1-y0)*(H-t-b);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opt.label||"Graphique"}">`;
+  ticks.forEach(v=>{s+=`<line x1="${l}" x2="${W-r}" y1="${P(v)}" y2="${P(v)}" stroke="${css("--grid")}"/><text x="${l-8}" y="${P(v)+4}" text-anchor="end">${yfmt(v)}</text>`});
+  const step=Math.ceil(I.length/(W<520?5:10));
+  I.forEach((i,k)=>{if(k%step===0||k===I.length-1)s+=`<text x="${X(k)}" y="${H-8}" text-anchor="middle">${Y[i]}</text>`});
+  return{W,H,l,r,t,b,X,P,band,s}
+}
+function hover(el,f,I,html){
+  const tip=el.parentElement.querySelector(".tip")||Object.assign(document.createElement("div"),{className:"tip"});
+  el.parentElement.appendChild(tip);
+  const svg=el.querySelector("svg");const cross=document.createElementNS("http://www.w3.org/2000/svg","line");
+  cross.setAttribute("stroke",css("--mut"));cross.setAttribute("stroke-dasharray","3 3");cross.style.display="none";svg.appendChild(cross);
+  const move=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*f.W/r.width;
+    const k=Math.max(0,Math.min(I.length-1,Math.floor((x-f.l)/f.band)));const cx=f.X(k);
+    cross.setAttribute("x1",cx);cross.setAttribute("x2",cx);cross.setAttribute("y1",f.t);cross.setAttribute("y2",f.H-f.b);cross.style.display="";
+    tip.innerHTML=html(I[k]);tip.style.display="block";
+    const pr=el.parentElement.getBoundingClientRect();tip.style.left=(cx*r.width/f.W+r.left-pr.left)+"px";tip.style.top=(r.top-pr.top+18)+"px"};
+  svg.addEventListener("pointermove",move);svg.addEventListener("pointerleave",()=>{tip.style.display="none";cross.style.display="none"});
+}
+function lines(el,I,series,yfmt,tipfmt,label){
+  const vals=series.flatMap(se=>I.map(i=>se.d[i]));
+  const f=frame(el,I,Math.min(...vals,series[0].zero?0:Infinity),Math.max(...vals),yfmt,{r:96,label});let s=f.s;
+  series.forEach(se=>{const pts=I.map((i,k)=>[f.X(k),f.P(se.d[i])]);
+    s+=`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(" ")).join("L")}" fill="none" stroke="${se.c}" stroke-width="2" ${se.dash?'stroke-dasharray="6 4"':""} stroke-linejoin="round"/>`;
+    pts.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${se.c}" stroke="#fff" stroke-width="1.5"/>`);
+    const e=pts.at(-1);s+=`<text class="lab" x="${e[0]+8}" y="${e[1]+4+(se.dy||0)}">${se.n}</text>`});
+  el.innerHTML=s+"</svg>";hover(el,f,I,tipfmt);
+}
+function bars(el,I,key,yfmt,tipfmt,label,thr){
+  const vals=I.map(i=>D[key][i]).filter(v=>v!==null);
+  const f=frame(el,I,Math.min(0,...vals),Math.max(0,...vals),yfmt,{label});let s=f.s;
+  const bw=Math.max(3,Math.min(28,f.band-4));
+  I.forEach((i,k)=>{const v=D[key][i];if(v===null)return;const y=f.P(Math.max(v,0)),h=Math.max(1,Math.abs(f.P(v)-f.P(0)));
+    s+=`<rect x="${f.X(k)-bw/2}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${D.sec[i]?css("--hot"):css("--cold")}"/>`});
+  s+=`<line x1="${f.l}" x2="${f.W-f.r}" y1="${f.P(0)}" y2="${f.P(0)}" stroke="${css("--mut")}"/>`;
+  if(thr)s+=`<line x1="${f.l}" x2="${f.W-f.r}" y1="${f.P(thr)}" y2="${f.P(thr)}" stroke="${css("--fg")}" stroke-dasharray="5 4"/><text class="lab" x="${f.W-f.r}" y="${f.P(thr)-6}" text-anchor="end">Seuil 74,7 mm</text>`;
+  el.innerHTML=s+"</svg>";hover(el,f,I,tipfmt);
+}
+const $=id=>document.getElementById(id);
+function render(){
+  const I=sel();const m=k=>mean(I.map(i=>D[k][i]));
+  $("kpis").innerHTML=[["Production moyenne",fr(m("prod"),2)+" Mt"],["Exportations moyennes",fr(m("exp"),2)+" Mt"],["Prix moyen à l'export",fr(m("prix"))+" USD/t"],["Part exportée moyenne",fr(m("part")*100)+" %"]]
+    .map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b></div>`).join("");
+  lines($("c-prod"),I,[{n:"Production",d:D.prod,c:css("--c2"),zero:1},{n:"Exportations",d:D.exp,c:css("--c1"),dash:1}],v=>fr(v,1),
+    i=>`<b>${Y[i]}</b><br>Production : ${fr(D.prod[i],2)} Mt<br>Exportations : ${fr(D.exp[i],2)} Mt`,"Production et exportations par année");
+  lines($("c-prix"),I,[{n:"Prix",d:D.prix,c:css("--c1"),zero:1}],v=>fr(v),i=>`<b>${Y[i]}</b><br>Prix : ${fr(D.prix[i])} USD/t`,"Prix à l'export par année");
+  const ip=idx("prod"),is=idx("surf"),ir=idx("rend");
+  lines($("c-idx"),I,[{n:"Production",d:ip,c:css("--c1")},{n:"Surface",d:is,c:css("--c2")},{n:"Rendement",d:ir,c:css("--c3"),dash:1}],v=>fr(v),
+    i=>`<b>${Y[i]}</b><br>Production : ${fr(ip[i])}<br>Surface : ${fr(is[i])}<br>Rendement : ${fr(ir[i])}${Y[i]>=2010?"<br><i>surface imputée</i>":""}`,"Indices surface, production, rendement");
+  bars($("c-seche"),I,"seche",v=>fr(v),i=>`<b>${Y[i]}</b><br>${fr(D.seche[i],1)} mm${D.sec[i]?" · saison très sèche":""}`,"Pluie de décembre à février par année",74.7);
+  bars($("c-croiss"),I,"croiss",v=>fr(v)+" %",i=>`<b>${Y[i]}</b><br>${D.croiss[i]===null?"pas de donnée (année de départ)":(D.croiss[i]>0?"+":"")+fr(D.croiss[i],1)+" %"}${D.sec[i]?" · saison très sèche":""}`,"Croissance annuelle de la production");
+  $("t-data").innerHTML=`<table><thead><tr><th>Année</th><th class="n">Production (Mt)</th><th class="n">Exportations (Mt)</th><th class="n">Prix (USD/t)</th><th class="n">Pluie déc.-fév. (mm)</th><th class="n">Croissance (%)</th></tr></thead><tbody>`+
+    I.map(i=>`<tr><td>${Y[i]}</td><td class="n">${fr(D.prod[i],2)}</td><td class="n">${fr(D.exp[i],2)}</td><td class="n">${fr(D.prix[i])}</td><td class="n">${fr(D.seche[i],1)}</td><td class="n">${D.croiss[i]===null?"—":fr(D.croiss[i],1)}</td></tr>`).join("")+"</tbody></table>";
+}
+$("t-hyp").querySelector("tbody").innerHTML=D.hyp.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+const pe=$("per");
+PER.forEach(([lab,val])=>{const b=document.createElement("button");b.className="chip";b.textContent=lab;b.setAttribute("aria-pressed",val===per);
+  b.onclick=()=>{per=val;pe.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()};pe.appendChild(b)});
+const tabs=[...document.querySelectorAll("nav button")];
+function show(p){tabs.forEach(t=>t.setAttribute("aria-selected",t.dataset.p===p));
+  document.querySelectorAll("section").forEach(s=>s.hidden=s.id!=="p-"+p);
+  pe.style.visibility=p==="hyp"?"hidden":"visible";history.replaceState(null,"","#"+p);render()}
+tabs.forEach(t=>t.onclick=()=>show(t.dataset.p));
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150)});
+show(["vue","surf","climat","hyp"].includes(location.hash.slice(1))?location.hash.slice(1):"vue");
+</script>
+</body>
+</html>
